@@ -9,8 +9,7 @@ import PlottingAccuracy from "./PlottingAccuracy";
 import { model } from "@tensorflow/tfjs";
 
 function MLmodel() {
-  const NLayers = 3;
-  const NNeurons = [4, 12, 1];
+  const [hiddenLayerSize, setHiddenLayerSize] = useState(8);
   const Activations = ["relu", "sigmoid"];
   const [isPlaying, setIsPlaying] = useState(false);
   const [layerData, setLayerData] = useState([]);
@@ -23,6 +22,9 @@ function MLmodel() {
   const [learningRate, setLearningRate] = useState(0.01); // slider-controlled learning rate
   const [hasTrained, setHasTrained] = useState(false);
   const [modelKey, setModelKey] = useState(0);
+  const NLayers = 3;
+  const NNeurons = [4, hiddenLayerSize, 1];
+
   const handlePlayPause = () => {
     if (hasTrained) {
       // Reset everything before restarting
@@ -149,7 +151,7 @@ function MLmodel() {
           A simple Neural Network that shows the learning process via the colour of Neurons and Links.
         </p>
         <p className="text-base sm:text-sm md:text-m text-white/80 dark:text-gray-300 max-w-xl mx-auto mt-4">
-            Context: Here we have a 3 layer, [4,8,1] Dense Neural Network, performing classification on 4 input features.
+            Context: Here we have a 3 layer, [4,n,1] Dense Neural Network, performing classification on 4 input features.
             The problem at hand is the trivial <a
             href="https://en.wikipedia.org/wiki/XOR_gate"
             target="_blank"
@@ -162,23 +164,33 @@ function MLmodel() {
             <p className="mt-2 text-white/80">Adjust the learning rate:</p>
                 <input
                 type="range"
-                min="0.001"
-                max="1.0"
-                step="0.001"
+                min="0.0005"
+                max="0.8"
+                step="0.0001"
                 value={learningRate}
                 onChange={(e) => setLearningRate(parseFloat(e.target.value))}
                 className="w-64 mt-2"
                 />
                 <span className="text-white ml-2">{learningRate.toFixed(3)}</span>
+              <p className="mt-2 text-white/80">Adjust the hidden layer size:</p>
+                <input
+                type="range"
+                min="2"
+                max="16"
+                step="2"
+                value={hiddenLayerSize}
+                onChange={(e) => setHiddenLayerSize(parseFloat(e.target.value))}
+                className="w-64 mt-2"
+                />
+                <span className="text-white ml-2">{hiddenLayerSize}</span>
       </div>
 
       <div className="grid grid-cols-2 justify-center items-center h-[70vh] w-full mt-10 bg-white">
         
-        <div ref={containerRef} className="relative flex-none justify-center items-center h-[100%vh] w-full mt-10 bg-white">
+        <div ref={containerRef} className="relative flex-none justify-center items-start h-[100vh] w-full mt-10 bg-white">
 
             <div className="absolute top-2 left-2 z-20">
                 <PlayPauseButton isPlaying={isPlaying} onToggle={handlePlayPause} />
-                
             </div>
             
             {/* </div> */}
