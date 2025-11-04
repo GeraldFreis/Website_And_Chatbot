@@ -3,7 +3,7 @@ import {useState} from "react";
 function RedditDropDown({open, setOpen, setSubreddit}){
 
     return (
-        <div className="grid items-center justify-center text-center" >
+        <div className="grid items-center justify-center text-center pt-4" >
             <button 
                 id="subredditSelector"
                 data-dropdown-placement="bottom"
