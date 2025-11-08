@@ -99,34 +99,24 @@ app.get("/api/reddit/trending/specifics", async (req, res) => {
 
   // passing comments to the predict api to get their sentiment analysis
 app.post("/api/predict", async(req, res) => {
-    const { passed_comments } = req.body;
+  const PY_BACKEND = process.env.PYTHON_BACKEND_URL || "http://python-api:5000";
+  const { passed_comments } = req.body;
+  if (!passed_comments || !Array.isArray(passed_comments) || passed_comments.length === 0) {
+      return res.status(400).json({ error: "Missing or invalid comments array" });
+  }
 
-    // catching basic error
-    if (!passed_comments || !Array.isArray(passed_comments) || passed_comments.length === 0) {
-        return res.status(400).json({ error: "Missing or invalid comments array" });
-      }
-
-    const pyProcess = spawn("python3.8", ["./predict.py", JSON.stringify(passed_comments)]) // running python predict script
-    let result = "";
-
-    // printing the stdout to a string and returning that
-    pyProcess.stdout.on("data", (data) => {
-        result += data.toString();
+  try {
+    const response = await fetch(`${PY_BACKEND}/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ passed_comments })
     });
-    pyProcess.stderr.on("data", (data) => {
-        console.error("Python error:", data.toString());
-    });
-
-    pyProcess.on("close", (code) => {
-        try {
-        const output = JSON.parse(result.trim());
-        res.json(output);
-        } catch (err) {
-            console.error("Python output:", result);
-            res.status(500).json({ error: "Failed to parse Python output" });
-        }
-    });
-
+    const result = await response.json();
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to call Python prediction service" });
+  }
 });
 
 app.listen(4000, () => console.log("Server running on port 4000"));

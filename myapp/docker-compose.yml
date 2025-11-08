@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  reddit-server:
+    build: ./server/
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PYTHON_BACKEND_URL=http://python-api:5000 
+    depends_on:
+      - python-api
+
+  python-api:
+    build: ./python/
+    container_name: python-api
+    expose:
+      - "5000"
+
+  client:
+    build: ./client/
+    container_name: reddit-client
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:4000
+    depends_on:
+      - reddit-server

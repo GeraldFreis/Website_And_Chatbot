@@ -1,0 +1,18 @@
+FROM python:3.10-bookworm
+
+WORKDIR /server
+
+# install python deps system side first
+RUN apt-get update && apt-get install -y \
+    python3-pip && \
+    rm -rf /var/lib/apt/lists/*
+
+# copy requirements
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy python files + model + vectorizer
+COPY . .
+
+CMD ["python", "predict.py"]
