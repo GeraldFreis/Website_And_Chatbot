@@ -25,8 +25,8 @@ function Home() {
             Gerald Freislich
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-white/80 dark:text-gray-300 max-w-xl mx-auto mt-4">
-            A Junior software developer with skills ranging from designing and implementing
-            machine learning pipelines to full stack websites.
+            A Software Engineer with skills and experience ranging from embedded systems - in large
+            Defence companies, to theoretical and applied Machine Learning Research.
           </p>
           <div className="mt-8">
             <Imgs />
