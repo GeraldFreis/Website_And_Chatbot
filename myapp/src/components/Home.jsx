@@ -10,7 +10,7 @@ import Contact from "./Contact";
 
 function Home() {
   return (
-    <div className="snap-y snap-mandatory h-screen overflow-y-scroll relative">
+    <div className="snap-y snap-mandatory h-screen overflow-y-scroll relative scroll-smooth">
       <Navbar />
 
       {/* Home Section */}
