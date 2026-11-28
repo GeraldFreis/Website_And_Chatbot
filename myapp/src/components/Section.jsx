@@ -16,7 +16,7 @@ function Section({ id, children, bg }) {
     );
   }
   return (
-    <section id={id} className={`snap-start min-h-screen w-full flex flex-col justify-start ${bg} py-8`}>
+    <section id={id} className={`snap-start min-h-screen w-full flex flex-col justify-start ${bg} py-8 overflow-hidden`}>
       {children}
     </section>
 

@@ -4,7 +4,7 @@ function Education() {
       {/* Heading */}
       <div className="flex flex-col items-center text-center mb-14">
         <h1 className="text-4xl sm:text-5xl font-heading font-bold text-white dark:text-gray-100">
-          Software Education
+          Education
         </h1>
       </div>
 
@@ -25,9 +25,25 @@ function Education() {
             Won $1000 in the Tech-Echallenge for GenLite, a novel automated Spotify to lighting solution for DJs.
           </p>
         </div>
+        {/* EW Course */}
+        <div className="border-l-4 border-secondary pl-4 sm:pl-6">
+          <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
+            Electronic Warfare
+          </h3>
+
+          <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mt-1">
+            <p className="text-base sm:text-lg text-white/80">
+              IEEE, AES
+            </p>
+            <p className="text-base sm:text-lg text-white/80 mt-1 sm:mt-0">2026</p>
+          </div>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+            Attended a two day short course on Electronic Warfare systems, presented by Dr Lorenzo Lo Monte.
+          </p>
+        </div>
 
         {/* SQL */}
-        <div className="border-l-4 border-secondary pl-4 sm:pl-6">
+        <div className="border-l-4 border-tertiary pl-4 sm:pl-6">
           <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
             SQL Advanced Querying Techniques
           </h3>

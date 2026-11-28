@@ -10,8 +10,53 @@ function Experience() {
 
       {/* Experience Entries */}
       <div className="max-w-4xl mx-auto space-y-6">
-        {/* Research Assistant */}
+         {/* Graduate Engineer @ Lockheed Martin*/}
         <div className="border-l-4 border-primary pl-4 sm:pl-6">
+          <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
+            Software Engineering Associate
+          </h3>
+          <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mt-1">
+            <p className="text-base sm:text-lg text-white/80">
+              Lockheed Martin Australia, RMS
+            </p>
+            <p className="text-base sm:text-lg text-white/80 mt-1 sm:mt-0">
+              October 2026 to Present
+            </p>
+          </div>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+          • Currently involved in the sustainment of legacy systems.
+          </p>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+          • Currently involved in the development of novel embedded solutions.
+          </p>
+        </div>
+
+        {/* Graduate Engineer @ Ultra Maritime*/}
+        <div className="border-l-4 border-secondary pl-4 sm:pl-6">
+          <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
+            Graduate Software Engineer
+          </h3>
+          <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mt-1">
+            <p className="text-base sm:text-lg text-white/80">
+              Ultra Maritime Australia Pty. Ltd.
+            </p>
+            <p className="text-base sm:text-lg text-white/80 mt-1 sm:mt-0">
+              January 2026 to October 2026
+            </p>
+          </div>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+          • Improved mission critical software application and CI/CD pipeline speed by up to 50%.
+          </p>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+          • Was involved in bids and technical document reviews as a technical consultant, helping to develop and document feasible solutions to customer projects.
+          </p>
+          <p className="text-sm sm:text-base text-white/80 mt-2">
+          • Was involved in the development of novel radar solutions.
+          </p>
+        </div>
+
+        {/* Research Assistant */}
+        <div className="border-l-4 border-tertiary pl-4 sm:pl-6">
           <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
             Research Assistant
           </h3>
@@ -29,7 +74,7 @@ function Experience() {
         </div>
 
         {/* Software Intern */}
-        <div className="border-l-4 border-secondary pl-4 sm:pl-6">
+        <div className="border-l-4 border-accent pl-4 sm:pl-6">
           <h3 className="text-xl sm:text-2xl font-semibold text-white dark:text-gray-100">
             Software Intern
           </h3>

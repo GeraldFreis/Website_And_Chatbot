@@ -51,13 +51,13 @@ const projects = [
     link: "https://github.com/GeraldFreis/Matlab-arithmetic-operations-solver-from-images",
   },
   {
-    title: "Autonomous Drone Pathfinding",
-    skills: "Python, Automated Testing, Evolutionary Computation, Research",
-    desc: "Developed a multi-agent drone path optimization simulator.",
+    title: "GEOInsight3D",
+    skills: "Dart, Flutter, Full-stack",
+    desc: "Developed a 3D Lidar Data Visualiser using Dart and Flutter.",
     extra:
-      "Implemented A* and RRT* algorithms for mathematical approximations in 3 dimensions.",
+      "Across a weekend learnt Flutter & Dart to be able to make this project, where a CSV of lidar data is read in and displayed; alongside some basic object recognition.",
     bg: "bg-gradient-to-b from-primary to-accent dark:from-gray-800 dark:to-gray-900",
-    link: "https://github.com/The-EC-Course-2024-S2/group-assignment-2-groupniners",
+    link: "https://github.com/GeraldFreis/GeoInsight3D",
   },
 ];
 const titleVariants = {
@@ -101,15 +101,21 @@ export default function Projects() {
       >
         {/* Title */}
         <motion.div
-          className="w-full flex justify-center mt-10 mb-12"
+          className="w-full mt-10 mb-12"
           variants={titleVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <h1 className="text-4xl sm:text-5xl font-bold text-white text-center">
-            Projects
-          </h1>
+          <div className="flex items-baseline gap-4 justify-center">
+            <h1 className="text-4xl sm:text-5xl font-bold text-white text-center">
+              Software Projects
+            </h1>
+            <h1 className="text-2xl sm:text-5xl font-bold text-white text-center pt-6 hover:text-yellow-400" onClick={() => navigate("/MLmodel")}>
+              | ML Visualiser
+            </h1>
+          </div>
+          
         </motion.div>
   
         {/* Responsive Grid */}
@@ -159,9 +165,7 @@ export default function Projects() {
           </div>
                         
         </motion.div>
-        <h1 className="text-2xl sm:text-5xl font-bold text-white text-center pt-6 hover:text-yellow-400" onClick={() => navigate("/MLmodel")}>
-            Take a look at my latest project?
-        </h1>
+        
       </Section>
     );
   }

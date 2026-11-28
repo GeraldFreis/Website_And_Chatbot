@@ -6,7 +6,8 @@ module.exports = {
     extend: {
       colors: {
         primary: '#3B82F6',      // bright modern blue
-        secondary: '#60A5FA',    // lighter blue
+        secondary: '#3B82E2',    // lighter blue
+        tertiary: '#60AFFA',
         accent: '#93C5FD',       // very light blue
         gradientStart: '#E0F2FE', // very light cyan/blue
         gradientEnd: '#3B82F6',   // deep blue

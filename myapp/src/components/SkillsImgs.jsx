@@ -5,7 +5,7 @@ import nodejs from "../assets/nodejs.png";
 import react from "../assets/React-icon.svg.png";
 import sql from "../assets/sql_data_base_with_logo.png";
 import tensorflow from "../assets/TensorFlow_logo.svg.png";
-
+import java from "../assets/java.png";
 
 function Imgs() {
     return (
@@ -15,6 +15,13 @@ function Imgs() {
                         src={cpp}
                         alt="cppIcon"
                         className="w-16 h-16 rounded-full object-cover shadow-lg"
+                    />
+                </div>
+                <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-lg">
+                  <img 
+                        src={java}
+                        alt="javaIcon"
+                        className="w-24 h-24 rounded-full object-cover shadow-lg"
                     />
                 </div>
                 <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-lg">
