@@ -12,7 +12,7 @@ import NlpDecisionTrees from "../assets/NLPDecisionTrees.png";
 import SensorSuite from "../assets/SensorSuite.jpeg";
 import VectorArithmetic from "../assets/VectorArithmeticTool.png";
 import CompressionFile from "../assets/CompressionFile.jpg";
-
+import ModelOutput from "../assets/ModelOutputImage.png";
 // ***************************
 // Data Structures of projects
 //**************************** 
@@ -30,11 +30,12 @@ const sw_projects = [
   {
     title: "Colour Generator From Songs",
     skills: "API, Data Analysis, ML Pipeline design, ML Architecture design, Sklearn, Analysis",
-    desc: "A tool to generate lighting sequences for DJs from Spotify Songs.",
+    desc: "A variational autoencoder to generate lighting sequences for DJs from Spotify Songs.",
     extra:
       "Designed and trained a novel diffusion based Neural Network to turn Spotify songs into lighting sequences for DJs.",
     bg: "bg-gradient-to-b from-accent to-primary dark:from-gray-800 dark:to-gray-900",
     link: "https://github.com/GeraldFreis/ColourGeneratorFromSongs",
+    img: ModelOutput,
   },
   {
     title: "Block Compression Engine",
